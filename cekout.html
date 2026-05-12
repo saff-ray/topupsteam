@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout Steam</title>
+<link rel="stylesheet" href="uprak.css">
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#020617;
+    padding:20px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:700px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+h2{
+    margin-top:0;
+}
+
+.data{
+    margin:15px 0;
+    padding:12px;
+    background:#0f172a;
+    border-radius:10px;
+}
+
+.label{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+.value{
+    font-size:18px;
+    margin-top:5px;
+}
+
+.total{
+    margin-top:20px;
+    padding:15px;
+    background:#22c55e;
+    border-radius:12px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+.info{
+    margin-top:15px;
+    font-size:13px;
+    color:#cbd5e1;
+}
+</style>
+</head>
+
+<div id="qrisPopup" class="popup">
+
+    <div class="popup-box">
+
+        <h2>QRIS Payment</h2>
+
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=SteamTopUpStore"
+        alt="QRIS">
+
+        <p>Silakan scan QR berikut</p>
+
+        <a href="#" class="close-btn">
+            Tutup
+        </a>
+
+    </div>
+
+</div>
+
+<body>
+
+<header>
+    CHECKOUT STEAM 🛒
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Detail Pesanan</h2>
+
+        <div class="data">
+            <div class="label">Username Steam</div>
+            <div class="value" id="username">-</div>
+        </div>
+
+        <div class="data">
+            <div class="label">Produk</div>
+            <div class="value" id="produk">-</div>
+        </div>
+
+        <div class="data">
+            <div class="label">Harga</div>
+            <div class="value" id="harga">Rp 0</div>
+        </div>
+
+        <div class="data">
+            <div class="label">Fee Admin (10%)</div>
+            <div class="value" id="fee">Rp 0</div>
+        </div>
+
+        <div class="total">
+            Total: <span id="total">Rp 0</span>
+        </div>
+
+        <a href="#qrisPopup" class="pay-btn">
+    Bayar Sekarang
+        </a>
+
+        <div class="info">
+            *Pastikan username Steam benar sebelum melakukan pembayaran.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ambil data dari html pertama
+let username = localStorage.getItem("steamUsername");
+let produk = localStorage.getItem("steamProduk");
+let harga = parseInt(localStorage.getItem("steamHarga")) || 0;
+
+// hitung fee
+let fee = harga * 0.10;
+
+// total
+let total = harga + fee;
+
+// tampilkan
+document.getElementById("username").innerText = username;
+document.getElementById("produk").innerText = produk;
+document.getElementById("harga").innerText = "Rp " + harga.toLocaleString("id-ID");
+document.getElementById("fee").innerText = "Rp " + fee.toLocaleString("id-ID");
+document.getElementById("total").innerText = "Rp " + total.toLocaleString("id-ID");
+
+</script>
+
+</body>
+</html>

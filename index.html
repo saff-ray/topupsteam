@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Steam Top Up Store</title>
+<link rel="stylesheet" href="uprak.css">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+header a {
+    display: block;
+    font-size: 14px;
+    color: #E1306C;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* INPUT */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.info {
+    font-size: 13px;
+    margin-top: 10px;
+    color: #cbd5f5;
+}
+
+/* BADGE */
+.badge {
+    background: #22c55e;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* TESTIMONI */
+.testi p {
+    background: #0f172a;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #E1306C;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<script>
+
+function walletCheckout(){
+
+    let username = document.querySelectorAll("input")[0].value;
+    let nominal = document.querySelectorAll("select")[0].value;
+
+    let harga = nominal.replace(/[^0-9]/g, "");
+
+    localStorage.setItem("steamUsername", username);
+    localStorage.setItem("steamProduk", nominal);
+    localStorage.setItem("steamHarga", harga);
+
+    window.location.href = "cekout.html";
+}
+
+function giftCheckout(){
+
+    // ambil input gift game
+    let username = document.querySelectorAll("input")[1].value;
+    let game = document.querySelectorAll("select")[1].value;
+
+    // ambil angka harga
+    let harga = game.replace(/[^0-9]/g, "");
+
+    // simpan data
+    localStorage.setItem("steamUsername", username);
+    localStorage.setItem("steamProduk", game);
+    localStorage.setItem("steamHarga", harga);
+
+    // pindah halaman
+    window.location.href = "cekout.html";
+}
+
+</script>
+
+<body>
+
+<nav class="navbar custom-navbar">
+  <div class="container">
+
+    <ul class="navbar-nav">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#topup" class="nav-link">Top Up</a></li>
+        <li><a href="#gift" class="nav-link">Gift Game</a></li>
+        <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+<header>
+    STEAM TOP UP STORE 💳
+    <a href="https://www.instagram.com/itssy.09/" target="_blank">
+        IG: @itssy.09
+    </a>
+</header>
+
+
+<div class="steam-logo text-center">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg">
+</div>
+
+
+<div class="container">
+
+    <!-- WALLET -->
+    <div class="card">
+        <div class="badge">🔥 100+ Transaksi Sukses</div>
+        <h2>Top Up Steam Wallet</h2>
+
+        <input type="text" placeholder="Username Steam">
+
+        <select>
+            <option>Pilih Nominal</option>
+            <option>Rp 25.000</option>
+            <option>Rp 50.000</option>
+            <option>Rp 75.000</option>
+            <option>Rp 100.000</option>
+            <option>Rp 200.000</option>
+            <option>Rp 500.000</option>
+            <option>Rp 1.000.000</option>
+            <option>Rp 1.500.000</option>
+        </select>
+
+        <p class="info">*Biaya admin 10%</p>
+
+        <button onclick="walletCheckout()">
+            Pesan Sekarang
+        </button>
+    </div>
+
+    <!-- GIFT GAME -->
+    <div class="card">
+        <div class="badge">⚡ Fast Response</div>
+        <h2>Jasa Gift Game 🎁</h2>
+
+        <input type="text" placeholder="Username Steam">
+
+        <select>
+            <option>Pilih Game</option>
+            <option>Elden Ring — Rp 799.000</option>
+            <option>Cyberpunk 2077 — Rp 699.000</option>
+            <option>Red Dead Redemption 2 — Rp 879.000</option>
+            <option>Grand Theft Auto V — Rp 329.000</option>
+            <option>Hogwarts Legacy — Rp 699.000</option>
+            <option>Baldur's Gate 3 — Rp 799.000</option>
+            <option>Resident Evil 4 — Rp 699.000</option>
+            <option>Sekiro: Shadows Die Twice — Rp 729.000</option>
+            <option>Dark Souls III — Rp 589.000</option>
+            <option>The Witcher 3 — Rp 359.000</option>
+            <option>Helldivers 2 — Rp 579.000</option>
+            <option>RimWorld — Rp 459.000</option>
+            <option>Terraria — Rp 109.000</option>
+            <option>Stardew Valley — Rp 115.000</option>
+            <option>Cuphead — Rp 195.000</option>
+            <option>Hades — Rp 219.000</option>
+            <option>Portal 2 — Rp 109.000</option>
+            <option>Dead by Daylight — Rp 135.000</option>
+            <option>Phasmophobia — Rp 89.000</option>
+            <option>Euro Truck Simulator 2 — Rp 165.000</option>
+        </select>
+
+        <p class="info">*Fee jasa 10%</p>
+
+        <button onclick="giftCheckout()">
+            Order Gift
+        </button>
+    </div>
+
+</div>
+
+<!-- TESTIMONI -->
+<div class="container">
+    <div class="card testi">
+        <h2>Testimoni ⭐</h2>
+
+        <p>💬 "Cepet parah, belum 5 menit udah masuk 🔥" <br>— Rizky</p>
+        <p>💬 "Trusted, udah langganan di sini" <br>— Andi</p>
+        <p>💬 "Awalnya ragu, ternyata aman 😭" <br>— Dimas</p>
+        <p>💬 "Harga murah, admin ramah" <br>— Fajar</p>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Steam Top Up Store <br><br>
+    Hubungi kami:
+    <br>
+    <a href="https://www.instagram.com/itssy.09/" target="_blank">
+        @itssy.09
+    </a>
+</div>
+
+</body>
+</html>

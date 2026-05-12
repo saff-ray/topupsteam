@@ -1,0 +1,247 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+}
+
+.status {
+    display: block;
+    font-size: 13px;
+    color: #22c55e;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+/* GRID */
+.container {
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* INPUT */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* TEXT */
+#totalWallet, #totalGame {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+/* BADGE */
+.badge {
+    background: #22c55e;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+.steam-logo {
+    text-align: center;
+    margin: 40px 0;
+    position: relative;
+}
+
+/* GLOW BELAKANG */
+.steam-logo {
+    text-align: center;
+    margin: 40px 0;
+    position: relative;
+}
+
+/* GLOW BELAKANG (lebih fokus & putih) */
+.steam-logo::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px; /* lebih kecil biar gak nyebar */
+    height: 220px;
+    transform: translate(-50%, -50%);
+    
+    background: radial-gradient(circle, 
+        rgba(255,255,255,0.9) 0%, 
+        rgba(255,255,255,0.5) 40%, 
+        rgba(255,255,255,0.1) 65%, 
+        transparent 75%);
+    
+    filter: blur(25px); /* blur dikurangin */
+    z-index: 0;
+}
+
+/* GAMBAR */
+.steam-logo img {
+    width: 180px;
+    position: relative;
+    z-index: 1;
+    
+    /* tambahan glow tipis biar makin hidup */
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+}
+
+.custom-navbar {
+    background: #020617;
+    padding: 15px 0;
+}
+
+/* WAJIB ini */
+.navbar-nav {
+    display: flex;          /* bikin horizontal */
+    flex-direction: row;    /* sejajar */
+    justify-content: flex-start; /* ke kanan */
+    gap: 25px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* text */
+.nav-link {
+    color: #cbd5f5;
+    cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #22c55e;
+}
+
+.nav-link {
+    color: #cbd5f5;
+    cursor: pointer;
+
+    font-size: 18px;      /* lebih besar */
+    font-weight: 500;     /* lebih tegas */
+    letter-spacing: 0.5px; /* biar lebih rapi */
+
+    transition: 0.3s;
+}
+
+.navbar-nav {
+    gap: 35px;
+}
+
+
+.pay-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    padding:14px;
+    background:#3b82f6;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.pay-btn:hover{
+    background:#2563eb;
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:0.3s;
+}
+
+/* SAAT TARGET AKTIF */
+
+.popup:target{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.popup-box{
+    background:#1e293b;
+    padding:30px;
+    border-radius:16px;
+    text-align:center;
+    width:320px;
+}
+
+.popup-box img{
+    width:250px;
+    background:white;
+    padding:10px;
+    border-radius:12px;
+}
+
+.close-btn{
+    display:block;
+    margin-top:20px;
+    background:#ef4444;
+    padding:12px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
